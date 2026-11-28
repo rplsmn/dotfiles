@@ -15,10 +15,6 @@ if [ -z "$TMUX" ] && [ -z "$HC_TERMINAL_ID" ] && [ -z "$HERDR_ENV" ] && ps -o co
   export TERM=screen-256color
 fi
 
-if [ -z "$TMUX" ] && [ -z "$HC_TERMINAL_ID" ] && [ -z "$HERDR_ENV" ]; then
-  tmux attach -t default || tmux new -s default
-fi
-
-if command -v tmux &> /dev/null && [ -n "$PS1" ] && [[ ! "$TERM" =~ screen ]] && [[ ! "$TERM" =~ tmux ]] && [ -z "$TMUX" ] && [ -z "$HC_TERMINAL_ID" ] && [ -z "$HERDR_ENV" ]; then
-  exec tmux
+if command -v tmux &>/dev/null && [ -z "$TMUX" ] && [ -z "$NO_TMUX" ] && [ -z "$HC_TERMINAL_ID" ] && [ -z "$HERDR_ENV" ]; then
+  tmux new-session -A -s default
 fi
